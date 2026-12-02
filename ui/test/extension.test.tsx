@@ -178,6 +178,7 @@ describe('components', () => {
       root.render(withTenant(createElement(ArgoCDHealthTab, { cluster: { id: 'cluster-1', name: 'prod-1', tenantId: 't', state: 'Active' } })));
     });
     expect(el.innerHTML).toContain('ArgoCD health — prod-1');
+    expect(el.querySelector('.card-header .badge.badge-info')?.textContent).toBe('EXT · ArgoCD');
     expect(el.innerHTML).toContain('web-shop');
     expect(el.innerHTML).toContain('Healthy');
     root.unmount();
