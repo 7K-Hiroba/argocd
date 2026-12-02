@@ -51,6 +51,7 @@ export function ArgoCDHealthTab({ cluster }: ClusterTabSlotProps) {
     <section className="card">
       <div className="card-header">
         <h3 className="mono-label">ArgoCD health — {cluster.name}</h3>
+        <span className="badge badge-info">EXT · ArgoCD</span>
       </div>
       <div className="card-body">
         {error && (
