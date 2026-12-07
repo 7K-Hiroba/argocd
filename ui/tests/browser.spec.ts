@@ -1,10 +1,37 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const extensionName = 'inari-ext-argocd';
 interface ObservedActionRequest {
   url: string;
   method: string;
   payload: unknown;
+}
+
+async function expectBadgeTone(page: Page, badge: Locator, tone: string): Promise<void> {
+  const actual = await badge.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      color: style.color,
+      backgroundColor: style.backgroundColor,
+      borderTopColor: style.borderTopColor,
+    };
+  });
+  const expected = await page.evaluate((statusTone) => {
+    const probe = document.createElement('span');
+    probe.style.color = `var(--status-${statusTone}-fg)`;
+    probe.style.backgroundColor = `var(--status-${statusTone}-bg)`;
+    probe.style.borderTopColor = `var(--status-${statusTone})`;
+    document.body.appendChild(probe);
+    const style = getComputedStyle(probe);
+    const tokens = {
+      color: style.color,
+      backgroundColor: style.backgroundColor,
+      borderTopColor: style.borderTopColor,
+    };
+    probe.remove();
+    return tokens;
+  }, tone);
+  expect(actual).toEqual(expected);
 }
 
 async function installActionDouble(page: Page): Promise<void> {
@@ -110,6 +137,22 @@ test('slot cluster-tab:argocd-health', async ({ page }) => {
   await page.getByRole('tab', { name: 'ArgoCD', exact: true }).click();
   await expect(page.getByText(/ArgoCD health —/).first()).toBeVisible();
   await expect(page.getByText('ri-orders-db')).toBeVisible();
+
+  const header = page.locator('.card-header').filter({ hasText: 'ArgoCD health —' }).first();
+  const extensionBadge = header.locator('.badge.badge-info');
+  await expect(extensionBadge).toHaveText('EXT · ArgoCD');
+  await expectBadgeTone(page, extensionBadge, 'info');
+
+  await page.getByRole('button', { name: 'Switch to light theme', exact: true }).click();
+  await expectBadgeTone(page, extensionBadge, 'info');
+  await page.getByRole('button', { name: 'Switch to dark theme', exact: true }).click();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(extensionBadge).toBeVisible();
+  const badgeBox = await extensionBadge.boundingBox();
+  expect(badgeBox).not.toBeNull();
+  expect(badgeBox!.x).toBeGreaterThanOrEqual(0);
+  expect(badgeBox!.x + badgeBox!.width).toBeLessThanOrEqual(390);
 });
 
 test('slot catalog-card:argocd-badge', async ({ page }) => {
