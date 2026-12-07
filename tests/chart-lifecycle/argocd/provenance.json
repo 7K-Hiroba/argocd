@@ -16,10 +16,10 @@
       "source": "tests/chart-lifecycle/argocd/previous-chart"
     },
     {
-      "chartVersion": "0.1.0",
+      "chartVersion": "0.1.1",
       "file": "current.tgz",
       "phase": "upgrade",
-      "sha256": "sha256:f3a34a31fd671f77f9101524dca9ceba82b756bcd6f11b547b563594b8ed2b05",
+      "sha256": "sha256:3165ebfb9762e51c4a7b6b01b0fe88e224945b31f229a2391288f043f8648816",
       "source": "charts/argocd"
     }
   ],
