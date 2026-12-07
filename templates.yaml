@@ -3,10 +3,10 @@ apiVersion: inari.dev/v1alpha1
 kind: TemplateIndex
 templates:
 - name: argocd-application
-  version: 0.1.0
+  version: 0.1.1
   channel: incubating
   description: Scaffold a reviewed native ArgoCD Application manifest without deploying
     it
   kind: component
-  ociRef: ghcr.io/7k-hiroba/argocd/templates/argocd-application:0.1.0
+  ociRef: ghcr.io/7k-hiroba/argocd/templates/argocd-application:0.1.1
   channelRef: ghcr.io/7k-hiroba/argocd/templates/argocd-application:incubating
