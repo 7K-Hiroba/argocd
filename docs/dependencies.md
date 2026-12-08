@@ -4,7 +4,7 @@ This repository binds exact dependency commits. **Open candidate PRs are not mer
 
 | Input | Exact SHA/version | Status at migration |
 | --- | --- | --- |
-| 7K-Hiroba/workflows | `e105f9c1dd3b305b2141be37ccc773683992f67a` / `v2.1.2` | Signed R; protected run 46163314451 attempt 1 and OIDC/gitsign verification passed; signed annotated tag object `fb7f43454063e9d2935969541aa784ec016b9e77` targets R; Release 461682490 pins R with no assets; six same-R rehearsals passed (46060757772, 46078973870, 46079910522, 46082511233, 46085231805, 46143555938); all 28 direct OCI signature/SLSA/predicate checks passed |
+| 7K-Hiroba/workflows | `33985994221997b415cfa882ba652e29822d60d3` / `v4.0.0` | Current reviewed immutable `main` release and caller pin; v4 uses the minimal source-bound release process. Prior v2.1.2 signing/rehearsal evidence remains historical in git history. |
 | 7K-Hiroba/monitoring | `b1769465757aa0479b18193d47f4a45a60ebd406` | Reviewed candidate PR #2; post-Alloy and readiness inputs, not deployed |
 | 7K-Inari/inari-cli | `c79c171dd7b672184087a36697e19e26d1c20559` | Reviewed candidate PR #61; generated the `non-stack` skeleton |
 | 7K-Inari/inari-api | `34d8e0db977eb29ac04da8f3eece5224dbcb64a7` / `v0.8.0-34d8e0d` | Merged PR #90 main SHA and exact public tag, consumed by the server candidate for observability profile interoperability |
@@ -17,4 +17,4 @@ This repository binds exact dependency commits. **Open candidate PRs are not mer
 | @7k-inari/ui-plugin-sdk | `0.1.9` | Exact npm registry release with canonical build and host contracts |
 | workflow release baseline | `v1.1.0` / `b26b53f5ba58a27d1973fec6dfa6469d0b93ba62` | Previously signed release; does not contain the merged PRs #39/#40/#41 implementation used by current callers |
 
-Workflow callers use exact signed R `e105f9c1dd3b305b2141be37ccc773683992f67a` with `v2.1.2` comments. Protected signing run 46163314451 attempt 1 verified the annotated tag with OIDC/gitsign; tag object `fb7f43454063e9d2935969541aa784ec016b9e77` targets R and `update_major=false` left old tags and aliases unchanged. All six same-R rehearsals and all 28 direct OCI signature/SLSA/predicate checks passed. Previously signed tags and commits, including `v2.1.1` at `c2432e1b186987ffdaa97f99b31b89b073c7a47e`, remain immutable. No mutable `main`, `v1`, `v2`, `latest`, or `edge` reference is used for deployment.
+Workflow callers use exact reviewed workflows `main` SHA `33985994221997b415cfa882ba652e29822d60d3` with `v4.0.0` comments. The v4 release process builds or byte-compares immutable OCI artifacts, signs exact digests, attaches native SLSA provenance, and creates ordinary GitHub Releases only after all selected publishers pass. It does not move channels, publish OCI indexes, or claim admission/deployment. Historical signed tags, commits, and evidence remain immutable; no mutable `main`, version alias, `latest`, or `edge` reference is used for deployment.
