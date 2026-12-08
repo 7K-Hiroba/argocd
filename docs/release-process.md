@@ -1,8 +1,8 @@
 # Release process
 
-Release-please opens one PR with independent components. Do not merge a Release PR or dispatch protected publication without owner/admin approval and exact-head checks. Protected rehearsal, signed tags/Releases, and stable GHCR publication are separate gates; no publication is performed by repository setup or this draft migration.
+Release-please opens one aggregate PR with independently versioned components. Review that PR through ordinary CI and merge only an exact reviewed head. The thin `release.yml` caller then passes the exact source SHA to workflows `v4.0.0` at `33985994221997b415cfa882ba652e29822d60d3`; no mutable workflow ref is used.
 
-| Artifact | Repository/ref shape | Identity |
+| Artifact | Repository/ref shape | Release identity |
 | --- | --- | --- |
 | Backend image | `ghcr.io/7k-hiroba/argocd/extension:<version>` | `extension-v<version>` |
 | OCI UI remote | `ghcr.io/7k-hiroba/argocd/extension-ui:<version>` | `ui-v<version>` |
@@ -10,11 +10,14 @@ Release-please opens one PR with independent components. Do not merge a Release 
 | App package | `ghcr.io/7k-hiroba/argocd/catalog/argocd:<version>` | `package-argocd-v<version>` |
 | Observability pack | `ghcr.io/7k-hiroba/argocd/catalog/observability-pack:<version>` | `package-observability-pack-v<version>` |
 | Scaffold template | `ghcr.io/7k-hiroba/argocd/templates/argocd-application:<version>` | `template-argocd-application-v<version>` |
-| Smoke suite | `ghcr.io/7k-hiroba/argocd/smoke/argocd:<chart-version>` | Artifact-bound to chart target |
-| Catalog/template indexes | `.../catalog/index:latest`, `.../templates/index:latest` | Discovery-only signed indexes |
+| Artifact-bound smoke suite | `ghcr.io/7k-hiroba/argocd/smoke/argocd:<chart-version>` | Evidence bound to its chart target; not an independent release-please component |
 
-Every deployable artifact requires immutable build/push, digest capture, cosign keyless signature, SLSA v1 provenance, release-linked signed test evidence, independent verification, and only then channel/index/finalization. Index `latest` is not a deployment pin. No GitHub-Release UI asset, classic Helm index, or mutable latest/edge deployment is permitted.
+The v4 plan validates source metadata and generated outputs, then selects every configured component whose release tag is absent. The `release` environment is the single publication approval. Selected builders run in parallel: each creates or byte-compares an immutable OCI artifact, signs the exact digest with cosign, and attaches native SLSA provenance. Finalization creates ordinary GitHub tags/Releases at the same source SHA after every selected publisher succeeds.
 
-The current workflow callers use exact signed R `e105f9c1dd3b305b2141be37ccc773683992f67a` (`v2.1.2`). Protected signing run 46163314451 attempt 1 verified the release with OIDC/gitsign; annotated tag object `fb7f43454063e9d2935969541aa784ec016b9e77` targets R. Release 461682490 pins R and has no assets. All six same-R rehearsals passed: 46060757772, 46078973870, 46079910522, 46082511233, 46085231805, and 46143555938; all 28 direct OCI signature/SLSA/predicate checks passed. This pin remains fixed even if workflows main advances; no mutable main/tag is substituted. Protected ArgoCD publication remains a separate owner/admin gate and is not performed by this adoption.
+An existing OCI version tag is reused only when its content and digest match a fresh build from the exact source. For recovery, rerun the same failed release run and reviewed source under the normal release approval. Never move a tag or replace a digest to make a rerun pass. A byte mismatch requires a new component version through release-please or an explicitly reviewed alternative.
 
-Chart repair uses the standard `chart-repair.yml` workflow against an existing exact annotated tag. It cannot move channels or rewrite history.
+The v4 publisher does **not** move stable/incubating/edge channels, publish `latest`, recreate catalog/template OCI indexes, promote admission, or claim deployment readiness. Source `catalog.yaml` and `templates.yaml` remain generated fail-on-diff projections; registry/catalog activation is independent. Existing aliases and indexes are not modified by v4 publication.
+
+GitHub tags/Releases in this flow are ordinary GitHub objects, not gitsign-signed tags. The component tag ruleset remains enforced. If its creation rule rejects the workflow `GITHUB_TOKEN`, an authorized bypass actor must finalize only after all v4 publishers and evidence checks pass; do not weaken the ruleset or substitute the legacy release App.
+
+No GitHub-Release UI asset, classic Helm index, mutable release caller, or mutable deployment pin is produced. Legacy `edge.yml` and `chart-repair.yml` callers were removed with the v4 migration. Failed runs retain their artifacts for same-source recovery; historical tags and Releases remain immutable.
