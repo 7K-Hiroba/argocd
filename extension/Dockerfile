@@ -1,6 +1,6 @@
 # Backend extension image: the plugin binary the inari-server Extension Host
 # launches as a supervised sidecar (plan §5.8, §6).
-FROM golang:1.27@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS build
+FROM golang:1.27@sha256:4e7a11d248b16260caa034237b6215aeafa85cb8014fd8617b09f3456fd332ad AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
